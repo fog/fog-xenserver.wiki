@@ -1,5 +1,3 @@
-# How To Change the Default Storage Repository to File-based VHD-on-EXT3
-
 **NOTE: Requires fog > 1.8 (currently in development as of this writing)**
 
 This tutorial explains how to convert a local Logical Volume Manager (LVM)
