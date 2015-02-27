@@ -52,7 +52,7 @@ def shutdown_server(vm_name)
 
   # Shut down the server.
   else
-    server.clean_shutdown
+    server.stop 'clean'
     info("Server #{vm_name} has been shut down cleanly.")
   end
 end
