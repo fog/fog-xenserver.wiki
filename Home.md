@@ -9,6 +9,7 @@
 ### Working with VMs
 
 * [Creating VMs and Templates](https://github.com/fog/fog-xenserver/wiki/Creating-servers-(VMs)-and-templates)
+* [Manipulating VMs](https://github.com/fog/fog-xenserver/wiki/Manipulating-VMs)
 
 ### Working with Storage Repositories
 
