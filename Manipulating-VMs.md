@@ -40,9 +40,18 @@ def shutdown_server(vm_name)
 
   # Try to find the server (VM) using the "get_server" method.  If found, shut down said VM cleanly.
   server = get_server(vm_name)
+
+  # Check if the server exists
   if server.nil?
     info("Server #{vm_name} does not exist.")
     return
+
+  # Check if the server is running.
+  elsif !server.running?
+    info ("Server #{vm_name} is not currently running.")
+    return
+
+  # Shut down the server.
   else
     server.clean_shutdown
     info("Server #{vm_name} has been shut down cleanly.")
