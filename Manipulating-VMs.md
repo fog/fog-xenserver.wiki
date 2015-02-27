@@ -38,7 +38,6 @@ Now that we have found the VM in question, we can shut it down.  In the below ex
 
 def shutdown_server(vm_name)
 
-  # Try to find the server (VM) using the "get_server" method.  If found, shut down said VM cleanly.
   server = get_server(vm_name)
 
   # Check if the server exists
