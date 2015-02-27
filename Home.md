@@ -6,6 +6,8 @@
 
 ### Working with Connections
 
+* [Understanding the Compute Service](https://github.com/fog/fog-xenserver/wiki/Getting-started:-the-compute-service)
+
 ### Working with VMs
 
 * [Creating VMs and Templates](https://github.com/fog/fog-xenserver/wiki/Creating-servers-(VMs)-and-templates)
