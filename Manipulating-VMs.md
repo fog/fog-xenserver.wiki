@@ -1,7 +1,7 @@
 require 'fog'
 gem 'fog-xenserver'
 
-### Finding and Shutting Down a VM
+### Finding a VM
 
 Once you establish a connection, you can use this to manipulate VMs (Remember, in Fog, VMs are referred to as "server").  For the examples below, I have replaced variables with static values (notated in ALL CAPS) to make things a little easier.
 
@@ -24,6 +24,16 @@ def get_server(vm_name)
   #This example used server.name.  You can also use other server attributes to search.  UUID is another common one.
 end
 
+# Call the new "get_server" method:
+
+get_server('MY_DESIRED_VM_NAME')
+```
+
+### Shutting Down a VM
+
+Now that we have found the VM in question, we can shut it down.  In the below example, I will leverage the code to find a VM (above), but will add a new method to cleanly shut down said VM.
+
+```ruby
 # Shut down your VM cleanly
 
 def shutdown_server(vm_name)
