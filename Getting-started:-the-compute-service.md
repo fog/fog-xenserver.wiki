@@ -61,11 +61,11 @@ http://docs.vmd.citrix.com/XenServer/6.0.0/1.0/en_gb/api/?c=VM
 Fog::Compute::XenServer::Server attributes and operations usually map to the
 ones found in the official Citrix documentation, and they are available at:
 
-http://rubydoc.info/github/fog/fog/Fog/Compute/XenServer/Server
+http://www.rubydoc.info/github/fog/fog-xenserver/Fog/Compute/XenServer/Models/Server
 
 and
 
-https://github.com/fog/fog/blob/master/lib/fog/xenserver/models/compute/server.rb
+https://github.com/fog/fog-xenserver/blob/master/lib/fog/compute/xen_server/models/server.rb
 
 ## Server operations and attributes
 
@@ -95,32 +95,15 @@ Get VDIs objects (virtual disk images) attached to the server:
 
 Creating a new server/VM:
 
-    server = conn.servers.create :name => 'foobar',
-                                 :template_name => 'squeeze-test'
-
-The server is automatically started after that.
-
-Note that template_name is optional if you have specified the ':template'
-parameter when when creating the connection.
-
-If you don't want to automatically start the server, use 'new' instead of 'create':
-
-    server = conn.servers.new :name => 'foobar',
-                              :template_name => 'squeeze-test'
-
-and set auto_start to false when saving it:
-
-    server.save :auto_start => false
+    server = conn.servers.create :name => 'foobar'
 
 Shutting down the server, By forcing it
 
-    server.stop 'hard'
-    # server.hard_shutdown is equivalent
+    server.hard_shutdown
 
 Doing a clean shutdown
 
-    server.stop 'clean'
-    # server.clean_shutdown is equivalent
+    server.clean_shutdown
 
 And finally, destroy it (it will force a shutdown first if running):
 
@@ -134,13 +117,13 @@ and/or manipulating servers:
 Listing all the VBDs (virtual block devices):
 
     # http://docs.vmd.citrix.com/XenServer/6.0.0/1.0/en_gb/api/?c=VBD
-    conn.vbds.all
+    conn.vbds
 
 This will retrieve the list of every single VBD available in the XenServer.
 
 Same thing applies to the virtual disk images:
 
-    conn.vdis.all
+    conn.vdis
 
 Listing Storage Repositories (Xen SRs), where the disk images are stored:
 
