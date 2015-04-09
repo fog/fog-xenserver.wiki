@@ -47,11 +47,11 @@ in the list):
 
 Listing custom templates, that is, the ones created by the user:
 
-    custom = conn.servers.custom_templates
+    custom = conn.custom_templates
 
 Listing built-in templates (the templates available after a fresh install):
 
-    built_in = conn.servers.builtin_templates
+    built_in = conn.builtin_templates
 
 Templates are regular Fog::Compute::XenServer::Server objects too, so you can
 inspect some of their attributes. The relevant XAPI documentation:
